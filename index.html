@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Me Gustas Tú</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f4c81, #4da3d9);
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .pantalla {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #inicio {
+      z-index: 2;
+    }
+
+    #contenido {
+      z-index: 1;
+      opacity: 0;
+    }
+
+    #letra {
+      font-size: 3rem;
+      font-weight: bold;
+      line-height: 1.3;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    button {
+      background: white;
+      color: #0f4c81;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.3rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 600px) {
+      #letra {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla inicial -->
+  <div id="inicio" class="pantalla">
+    <button id="btnEntrar">🎵 Iniciar</button>
+  </div>
+
+  <!-- Contenido -->
+  <div id="contenido" class="pantalla">
+    <div id="letra"></div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="musica" preload="auto">
+    <source src="audio/Manu Chao - Me Gustas Tu (Official Audio).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+  const letraCancion = [
+    { tiempo: 0, texto: "❤️¿Qué horas son, mi corazón?❤️" },
+    { tiempo: 4, texto: "Para vos, que simplemente siendo tú, haces que mi mundo de vuelta y media 🌍" },
+    { tiempo: 10, texto: "..." },
+    { tiempo: 15, texto: "Espero te guste, chula 😁" },
+    { tiempo: 18, texto: "..." },
+    { tiempo: 23, texto: "Me gustan los aviones ✈️, me gustas 🫵" },
+    { tiempo: 26, texto: "Me gusta viajar 🏖️, me gustas 🫵" },
+    { tiempo: 29, texto: "Me gusta la mañana🌄, me gustas 🫵" },
+    { tiempo: 32, texto: "Me gusta el viento🍃, me gustas 🫵" },
+    { tiempo: 34, texto: "Me gusta soñar🛌, me gustas 🫵" },
+    { tiempo: 37, texto: "Me gusta la mar🌊, me gustas 🫵" },
+    { tiempo: 40, texto: "¿Qué voy a hacer?😣 Je ne sais pas" },
+    { tiempo: 43, texto: "¿Qué voy a hacer?😖 Je ne sais plus" },
+    { tiempo: 46, texto: "¿Qué voy a hacer?😩 Je suis perdu" },
+    { tiempo: 49, texto: "❤️¿Qué horas son, mi corazón?❤️" },
+    { tiempo: 50, texto: "Me gusta la moto🏍️, me gustas 🫵" },
+    { tiempo: 53, texto: "Me gusta correr🏃, me gustas 🫵" },
+    { tiempo: 56, texto: "Me gusta la lluvia🌧️, me gustas 🫵" },
+    { tiempo: 59, texto: "Me gusta volver" },
+    { tiempo: 60, texto: "❤️me gustas 🫵TU🫵❤️" }
+  ];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btnEntrar");
+    const inicio = document.getElementById("inicio");
+    const contenido = document.getElementById("contenido");
+    const letra = document.getElementById("letra");
+    const musica = document.getElementById("musica");
+
+    let indiceActual = -1;
+
+    btn.addEventListener("click", () => {
+      inicio.style.opacity = 0;
+      setTimeout(() => inicio.style.display = "none", 800);
+
+      contenido.style.opacity = 1;
+      musica.play();
+
+      musica.addEventListener("timeupdate", () => {
+        const tiempoActual = musica.currentTime;
+
+        for (let i = 0; i < letraCancion.length; i++) {
+          const tiempoInicio = letraCancion[i].tiempo;
+          const tiempoFin =
+            letraCancion[i + 1]?.tiempo ?? Number.MAX_VALUE;
+
+          if (
+            tiempoActual >= tiempoInicio &&
+            tiempoActual < tiempoFin &&
+            indiceActual !== i
+          ) {
+            indiceActual = i;
+
+            letra.style.opacity = 0;
+            setTimeout(() => {
+              letra.textContent = letraCancion[i].texto;
+              letra.style.opacity = 1;
+            }, 200);
+            break;
+          }
+        }
+      });
+    });
+  });
+</script>
+
+
+</body>
+</html>
